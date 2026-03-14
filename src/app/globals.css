@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #5E6AD2;
+  --color-primary-light: #7B84E0;
+  --color-primary-dark: #4850B8;
+  --color-primary-glow: rgba(94, 106, 210, 0.4);
+  --color-primary-subtle: rgba(94, 106, 210, 0.08);
+  --color-bg-dark: #0a0c10;
+  --color-bg-card: #12161e;
+  --color-bg-card-hover: #181d28;
+  --color-bg-surface: #1a1f2b;
+  --color-bg-elevated: #1e2430;
+  --color-text-primary: #e8ecf4;
+  --color-text-secondary: #8b949e;
+  --color-text-muted: #5a6270;
+  --color-border-default: rgba(255, 255, 255, 0.06);
+  --color-border-light: rgba(255, 255, 255, 0.1);
+  --color-status-green: #34d399;
+  --color-status-yellow: #fbbf24;
+  --color-status-orange: #f97316;
+  --color-status-red: #f87171;
+  --color-status-blue: #60a5fa;
+  --color-status-purple: #a78bfa;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom animations */
+@keyframes cardEntry {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
